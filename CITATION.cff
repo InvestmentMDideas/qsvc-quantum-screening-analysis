@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or analysis framework, please cite the associated manuscript."
+title: "Exact Transfer-Matrix Evaluation Reveals Operating-Point Limits and Opportunities for Fidelity Quantum Kernels in Biomedical Abstract Screening"
+authors:
+  - family-names: Pitre
+    given-names: Tyler
+affiliation: "University Health Network"
+year: 2026
+license: MIT
+repository-code: "https://github.com/InvestmentMDideas/qsvc-quantum-screening-analysis"
+keywords:
+  - quantum machine learning
+  - quantum kernels
+  - support vector machines
+  - biomedical text mining
+  - tensor networks
+  - systematic review automation

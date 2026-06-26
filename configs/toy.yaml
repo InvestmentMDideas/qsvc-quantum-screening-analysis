@@ -1,0 +1,68 @@
+project:
+  name: toy_qsvc_smoke_test
+  seed: 7
+  artifact_dir: artifacts/toy_run
+
+data:
+  csv_path: data/toy_abstracts.csv
+  text_column: abstract
+  label_column: label
+  id_column: id
+  positive_label: 1
+  test_size: 0.20
+  validation_size: 0.25
+  stratify: true
+
+transformer:
+  # Use Hugging Face model name or replace with a local checkpoint path.
+  model_name_or_path: microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+  tokenizer_name_or_path: null
+  max_length: 128
+  batch_size: 8
+  device: auto
+  pooling: cls
+  output_dtype: float32
+
+compression:
+  method: pca
+  n_components: 4
+  scaler_range: [0.0, 3.141592653589793]
+  autoencoder:
+    hidden_dims: [64, 16]
+    epochs: 10
+    batch_size: 16
+    learning_rate: 0.001
+    weight_decay: 0.0
+    patience: 3
+
+quantum:
+  n_qubits: 4
+  reps: 1
+  entanglement: linear
+  backend: default.qubit
+  state_dtype: complex128
+  kernel_method: statevector
+  block_size: 16
+  correction: jitter
+  jitter_floor: 1.0e-8
+  clip_kernel_values: true
+
+svm:
+  C: 1.0
+  class_weight: balanced
+  cache_size_mb: 512
+  probability: false
+
+threshold:
+  target_recall: 0.99
+  positive_label: 1
+
+baselines:
+  enabled: true
+  models: [logistic_regression, linear_svm, rbf_svm]
+
+runtime:
+  num_workers: 1
+  omp_num_threads: null
+  overwrite: true
+  verbose: true

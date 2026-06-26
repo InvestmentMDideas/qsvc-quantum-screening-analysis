@@ -1,0 +1,70 @@
+project:
+  name: hybrid_qsvc_medical_screening
+  seed: 42
+  artifact_dir: artifacts/default_run
+
+data:
+  # Expected CSV columns are configured below.
+  csv_path: data/raw/abstracts.csv
+  text_column: abstract
+  label_column: label
+  id_column: id
+  positive_label: 1
+  test_size: 0.20
+  validation_size: 0.20
+  stratify: true
+
+transformer:
+  # Use a local checkpoint path in production if internet access is unavailable.
+  # Example biomedical model: microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+  model_name_or_path: microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+  tokenizer_name_or_path: null
+  max_length: 256
+  batch_size: 16
+  device: auto
+  pooling: cls
+  output_dtype: float32
+
+compression:
+  method: pca
+  n_components: 12
+  scaler_range: [0.0, 3.141592653589793]
+  autoencoder:
+    hidden_dims: [256, 64]
+    epochs: 75
+    batch_size: 128
+    learning_rate: 0.001
+    weight_decay: 0.000001
+    patience: 10
+
+quantum:
+  n_qubits: 12
+  reps: 2
+  entanglement: linear
+  backend: lightning.qubit
+  state_dtype: complex128
+  kernel_method: statevector
+  block_size: 64
+  correction: jitter
+  jitter_floor: 1.0e-8
+  clip_kernel_values: true
+
+svm:
+  C: 1.0
+  class_weight: balanced
+  cache_size_mb: 2048
+  probability: false
+
+threshold:
+  target_recall: 0.99
+  positive_label: 1
+
+baselines:
+  enabled: true
+  models: [logistic_regression, linear_svm, rbf_svm]
+
+runtime:
+  num_workers: 1
+  omp_num_threads: null
+  overwrite: false
+  verbose: true

@@ -1,0 +1,16 @@
+# Overlay profile for Apple Silicon unified-memory workstations.
+# Merge manually with configs/default.yaml or pass as the complete config after copying fields.
+quantum:
+  n_qubits: 12
+  reps: 2
+  entanglement: linear
+  backend: lightning.qubit
+  state_dtype: complex128
+  kernel_method: statevector
+  block_size: 32
+  correction: jitter
+  jitter_floor: 1.0e-8
+  clip_kernel_values: true
+runtime:
+  num_workers: 1
+  omp_num_threads: 8

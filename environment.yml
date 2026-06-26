@@ -1,0 +1,21 @@
+name: hybrid-qsvc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - joblib
+  - pyyaml
+  - tqdm
+  - matplotlib
+  - pytorch
+  - pip:
+      - transformers>=4.40
+      - pennylane>=0.39
+      - pennylane-lightning>=0.39
+      - pytest>=8.0
+      - ruff>=0.6

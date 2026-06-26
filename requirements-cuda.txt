@@ -1,0 +1,6 @@
+# CUDA quantum simulation support depends on the exact NVIDIA driver, CUDA, cuQuantum,
+# and PennyLane Lightning versions available on the host. Install after reading the
+# PennyLane lightning.gpu installation notes for your environment.
+-r requirements.txt
+# Common pattern on supported systems:
+# pennylane-lightning[gpu]>=0.39
